@@ -1558,6 +1558,105 @@ body {
   gap: 10px;
 }
 
+/* ==========================================================================
+   Privacy Policy Page
+   ========================================================================== */
+.privacy-main {
+  padding: 130px 0 90px;
+  min-height: calc(100vh - 120px);
+}
+
+.privacy-card {
+  max-width: 860px;
+  margin-inline: auto;
+  padding: 46px 48px;
+}
+
+.privacy-header {
+  padding-bottom: 26px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.privacy-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+  line-height: 1.18;
+  margin-bottom: 14px;
+}
+
+.privacy-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.privacy-section {
+  margin-bottom: 28px;
+}
+
+.privacy-section:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+
+.privacy-section p {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  margin-bottom: 10px;
+}
+
+.privacy-section strong {
+  color: var(--text-primary);
+}
+
+.privacy-link {
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.privacy-link:hover {
+  color: #ffffff;
+  border-color: var(--cyan);
+}
+
+.privacy-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--text-secondary);
+}
+
+.privacy-list li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.privacy-list li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: var(--purple);
+}
+
+@media (max-width: 720px) {
+  .privacy-card {
+    padding: 28px 22px;
+  }
+}
+
 @media (max-width: 980px) {
   .hero-grid,
   .about-grid,

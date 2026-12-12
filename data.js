@@ -78,6 +78,7 @@ const PORTFOLIO_DATA = {
       },
       footer: {
         copy: "Tüm projeler artemisyus.itch.io üzerinden yayınlanmaktadır.",
+        privacy: "Gizlilik Politikası",
         itch: "Itch.io Sayfası ↗",
         profile: "Itch.io Profili ↗",
         top: "Yukarı",
@@ -134,6 +135,7 @@ const PORTFOLIO_DATA = {
       },
       footer: {
         copy: "All projects are published on artemisyus.itch.io.",
+        privacy: "Privacy Policy",
         itch: "Itch.io Page ↗",
         profile: "Itch.io Profile ↗",
         top: "Top",
