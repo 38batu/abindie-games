@@ -3,267 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abindie Games // Oyun Portfolyosu</title>
-  <meta name="description" content="Artemisyus oyun portfolyosu — Tears Of Vitas, Celestian Ruins, SarpScare 2 ve SarpScare. Türkçe ve İngilizce dil desteğiyle itch.io projeleri." />
+  <title>Abindie Games</title>
+  <meta name="description" content="Abindie Games — bağımsız oyun stüdyosu. Tears of Vitas, Night Order, Celestian Ruins, SarpScare 2 ve SarpScare." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <meta property="og:title" content="Abindie Games" />
+  <meta property="og:description" content="Hikâye odaklı RPG'ler ve atmosferik korku oyunları." />
+  <meta property="og:image" content="assets/tears-of-vitas-cover.jpg" />
 
-  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-
+  <link rel="preconnect" href="https://img.itch.zone" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top Scroll Progress Bar -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- Interactive Background Canvas & Ambient Neon Orbs -->
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="ambient-orbs" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
-
-  <!-- Navigation -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#hero" class="brand" aria-label="Abindie Games Home">
-        <span class="brand-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="url(#brandGrad)" stroke-width="2" />
-            <path d="M12 7L16.5 9.6V14.8L12 17.4L7.5 14.8V9.6L12 7Z" fill="url(#brandGrad)" opacity="0.85" />
-            <defs>
-              <linearGradient id="brandGrad" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00f0ff" />
-                <stop offset="1" stop-color="#8b5cf6" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </span>
-        <span class="brand-text" id="brandName">Abindie Games</span>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#top" class="wordmark" aria-label="Abindie Games" lang="en">
+        <span class="wordmark-a">Abindie</span><span class="wordmark-b">Games</span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#projects" class="nav-link" data-i18n="nav.projects">Oyunlar</a>
-        <a href="#highlights" class="nav-link" data-i18n="nav.highlights">Dil &amp; Platform</a>
+      <nav class="nav" id="nav" aria-label="Ana menü">
+        <a href="#games" data-i18n="navGames">Oyunlar</a>
+        <a href="#studio" data-i18n="navStudio">Stüdyo</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Gizlilik</a>
       </nav>
 
-      <div class="nav-actions">
-        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch Language">
-          <span class="lang-option active" data-lang="tr">TR</span>
-          <span class="lang-option" data-lang="en">EN</span>
-          <span class="lang-pill" aria-hidden="true"></span>
+      <div class="header-actions">
+        <button class="lang" id="langToggle" type="button" aria-label="Dil / Language">
+          <span data-lang="tr">TR</span><span class="lang-sep">/</span><span data-lang="en">EN</span>
         </button>
-
-        <a href="https://artemisyus.itch.io/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glow nav-cta" data-i18n="nav.itch">Itch.io Sayfası ↗</a>
-
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
+        <a class="btn btn-sm btn-light header-cta" id="headerItch" href="https://artemisyus.itch.io/" target="_blank" rel="noopener">itch.io</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false">
+          <span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <div class="status-badge">
-            <span class="pulse-dot"></span>
-            <span data-i18n="hero.status">Tears Of Vitas Prolog Demo yayında</span>
-          </div>
-
-          <h1 class="hero-title">
-            <span data-i18n="hero.titleStart">Artemisyus</span>
-            <span class="gradient-text" data-i18n="hero.titleHighlight">Oyun Portfolyosu</span>
-          </h1>
-
-          <div class="hero-role-line">
-            <span class="mono-prefix">&gt;_</span>
-            <span id="typedRole" class="typed-role"></span>
-            <span class="typed-cursor" aria-hidden="true">|</span>
-          </div>
-
-          <p class="hero-desc" data-i18n="hero.description">
-            2D hikâye odaklı karanlık fantezi RPG'lerden 3D birinci şahıs korku oyunlarına kadar itch.io üzerinde yayınlanan ve geliştirilen tüm projelerimiz tek yerde.
-          </p>
-
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary btn-glow">
-              <span data-i18n="hero.ctaPrimary">Oyunları İncele</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a href="https://artemisyus.itch.io/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
-              <span data-i18n="hero.ctaSecondary">artemisyus.itch.io ↗</span>
-            </a>
-          </div>
+  <main id="top">
+    <!-- Featured game -->
+    <section class="hero" id="hero" aria-label="Öne çıkan oyun">
+      <div class="hero-bg" aria-hidden="true"><img id="heroBg" alt="" /></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span><span id="heroStatus"></span></p>
+          <h1 class="hero-title" id="heroTitle" lang="en"></h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <p class="hero-meta" id="heroMeta"></p>
+          <div class="hero-actions" id="heroActions"></div>
         </div>
-
-        <!-- Live Portfolio Summary HUD -->
-        <div class="hero-visual reveal" style="--reveal-delay: 120ms;">
-          <div class="hud-card glass-card tilt-card">
-            <div class="hud-header">
-              <div class="hud-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="hud-filename mono">artemisyus.itch.io</span>
-              <span class="hud-fps mono"><span class="fps-dot"></span> TR / EN</span>
-            </div>
-
-            <div class="hud-body">
-              <pre class="hud-code mono"><code><span class="c-purple">const</span> <span class="c-cyan">artemisyus</span> = {
-  <span class="c-muted">games:</span> [
-    <span class="c-green">'Tears Of Vitas'</span>,
-    <span class="c-green">'Celestian Ruins'</span>,
-    <span class="c-green">'SarpScare 2'</span>,
-    <span class="c-green">'SarpScare'</span>
-  ],
-  <span class="c-muted">languages:</span> [<span class="c-cyan">'Türkçe'</span>, <span class="c-cyan">'English'</span>],
-  <span class="c-muted">engines:</span> [<span class="c-pink">'RPG Maker'</span>, <span class="c-pink">'Unreal Engine'</span>]
-};</code></pre>
-
-              <div class="hud-telemetry">
-                <div class="telemetry-item">
-                  <span class="telemetry-label mono" data-i18n="hero.hudLangLabel">DİL DESTEĞİ</span>
-                  <span class="telemetry-val" data-i18n="hero.hudLangVal">TR &amp; EN</span>
-                </div>
-                <div class="telemetry-item">
-                  <span class="telemetry-label mono" data-i18n="hero.hudPlatLabel">PLATFORMLAR</span>
-                  <span class="telemetry-val">Win / Mac / Linux / APK</span>
-                </div>
-                <div class="telemetry-item">
-                  <span class="telemetry-label mono" data-i18n="hero.hudPriceLabel">ERİŞİM</span>
-                  <span class="telemetry-val text-emerald" data-i18n="hero.hudPriceVal">Ücretsiz</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="floating-chip chip-1 mono">
-              <span class="chip-dot cyan"></span> 2D RPG &amp; 3D Horror
-            </div>
-            <div class="floating-chip chip-2 mono">
-              <span class="chip-dot purple"></span> Türkçe &amp; English
-            </div>
-          </div>
-        </div>
+        <button class="hero-art" id="heroArt" type="button">
+          <img id="heroImg" alt="" />
+        </button>
       </div>
 
-      <!-- Factual Summary Strip -->
-      <div class="container stats-strip reveal" style="--reveal-delay: 200ms;">
-        <div class="stat-card glass-card">
-          <div class="stat-value">4</div>
-          <div class="stat-label" data-i18n="stats.games">Itch.io Projesi</div>
+      <button class="newsbar" id="newsbar" type="button" hidden>
+        <span class="wrap newsbar-inner">
+          <span class="news-tag" data-i18n="newLabel">Yeni</span>
+          <span class="news-text"><strong id="newsTitle"></strong> <span data-i18n="newText">şimdi itch.io'da</span></span>
+          <span class="news-arrow" aria-hidden="true">→</span>
+        </span>
+      </button>
+    </section>
+
+    <!-- Games -->
+    <section class="section" id="games">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">
+            <span data-i18n="gamesTitle">Oyunlar</span><sup class="count" id="gameCount"></sup>
+          </h2>
+          <div class="tabs" id="tabs" role="tablist">
+            <button class="tab is-active" type="button" data-filter="all" data-i18n="filterAll">Tümü</button>
+            <button class="tab" type="button" data-filter="rpg" data-i18n="filterRpg">RPG</button>
+            <button class="tab" type="button" data-filter="horror" data-i18n="filterHorror">Korku</button>
+          </div>
         </div>
-        <div class="stat-card glass-card">
-          <div class="stat-value">TR / EN</div>
-          <div class="stat-label" data-i18n="stats.languages">Türkçe &amp; İngilizce Destek</div>
-        </div>
-        <div class="stat-card glass-card">
-          <div class="stat-value">4</div>
-          <div class="stat-label" data-i18n="stats.platforms">Platform (Win, Mac, Linux, Android)</div>
-        </div>
-        <div class="stat-card glass-card">
-          <div class="stat-value" data-i18n="stats.priceVal">Ücretsiz</div>
-          <div class="stat-label" data-i18n="stats.priceLabel">Itch.io Üzerinden Oynanabilir</div>
-        </div>
+
+        <div class="game-list" id="gameList"></div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow mono" data-i18n="projects.eyebrow">// ITCH.IO PROJELERİMİZ</span>
-          <h2 class="section-title" data-i18n="projects.title">Oyunlarımız</h2>
-          <p class="section-subtitle" data-i18n="projects.subtitle">
-            artemisyus.itch.io üzerinde yer alan tüm oyunlarımız. Açıklamaları, desteklenen dilleri ve indirme bağlantısını görmek için herhangi bir karta tıkla.
-          </p>
+    <!-- Studio -->
+    <section class="section studio" id="studio">
+      <div class="wrap studio-grid">
+        <p class="label reveal" data-i18n="studioLabel">Stüdyo</p>
+        <div>
+          <p class="statement reveal" data-i18n="statement"></p>
+          <dl class="facts reveal">
+            <div><dt data-i18n="factLanguages"></dt><dd data-i18n="factLanguagesVal"></dd></div>
+            <div><dt data-i18n="factPlatforms"></dt><dd data-i18n="factPlatformsVal"></dd></div>
+            <div><dt data-i18n="factEngines"></dt><dd data-i18n="factEnginesVal"></dd></div>
+            <div><dt data-i18n="factStore"></dt><dd><a href="https://artemisyus.itch.io/" target="_blank" rel="noopener" data-i18n="factStoreVal">itch.io</a></dd></div>
+          </dl>
         </div>
-
-        <!-- Category Filter Tabs -->
-        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Project Categories">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-i18n="projects.filterAll">Tümü (4)</button>
-          <button class="filter-btn" data-filter="rpg" role="tab" aria-selected="false" data-i18n="projects.filterRpg">2D RPG &amp; Macera</button>
-          <button class="filter-btn" data-filter="horror" role="tab" aria-selected="false" data-i18n="projects.filterHorror">3D Korku</button>
-        </div>
-
-        <!-- Dynamic Projects Grid -->
-        <div class="projects-grid" id="projectsGrid"></div>
-      </div>
-    </section>
-
-    <!-- Language Support & Platforms Section -->
-    <section class="section" id="highlights">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow mono" data-i18n="highlights.eyebrow">// ÖZELLİKLER &amp; ERİŞİM</span>
-          <h2 class="section-title" data-i18n="highlights.title">Dil Desteği, Platformlar &amp; Motorlar</h2>
-          <p class="section-subtitle" data-i18n="highlights.subtitle">
-            Oyunlarımızı hem yerel hem uluslararası oyunculara ulaştırmak için sunduğumuz dil ve platform destekleri.
-          </p>
-        </div>
-
-        <div class="info-grid" id="infoGrid"></div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="brand-text">Abindie Games</span>
-        <p class="footer-copy" data-i18n="footer.copy">Tüm projeler artemisyus.itch.io üzerinden yayınlanmaktadır.</p>
-      </div>
-      <div class="footer-actions">
-        <a href="privacy.html" class="btn btn-sm btn-glass" data-i18n="footer.privacy">Gizlilik Politikası</a>
-        <a href="https://artemisyus.itch.io/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary btn-glow" data-i18n="footer.itch">Itch.io Sayfası ↗</a>
-        <a href="https://itch.io/profile/artemisyus" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass" data-i18n="footer.profile">Itch.io Profili ↗</a>
-        <a href="#hero" class="back-to-top btn btn-sm btn-glass" aria-label="Back to top">
-          <span data-i18n="footer.top">Yukarı</span> ↑
-        </a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-mark" aria-hidden="true" lang="en">Abindie Games</p>
+      <div class="footer-row">
+        <p class="footer-copy">© <span id="year">2026</span> Abindie Games. <span data-i18n="rights">Tüm hakları saklıdır.</span></p>
+        <nav class="footer-links">
+          <a href="https://artemisyus.itch.io/" target="_blank" rel="noopener">itch.io ↗</a>
+          <a href="https://itch.io/profile/artemisyus" target="_blank" rel="noopener" data-i18n="footerProfile">itch.io profili</a>
+          <a href="privacy.html" data-i18n="footerPrivacy">Gizlilik Politikası</a>
+        </nav>
       </div>
     </div>
   </footer>
 
-  <!-- Project Detail Modal -->
-  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
-    <div class="modal-dialog glass-card">
-      <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">✕</button>
-      <div class="modal-media">
-        <img id="modalImage" src="" alt="" />
-        <div class="modal-media-overlay">
-          <span class="badge badge-cyan" id="modalCategory"></span>
-          <span class="badge badge-status" id="modalStatus"></span>
-        </div>
+  <!-- Game detail -->
+  <dialog class="sheet" id="sheet" tabindex="-1" aria-labelledby="sheetTitle">
+    <div class="sheet-inner">
+      <div class="sheet-top">
+        <p class="sheet-kicker" id="sheetKicker"></p>
+        <button class="icon-btn" id="sheetClose" type="button" aria-label="Kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
-      <div class="modal-body">
-        <div class="modal-meta mono" id="modalMeta"></div>
-        <h3 class="modal-title" id="modalTitle"></h3>
-        <p class="modal-desc" id="modalDesc"></p>
 
-        <div class="modal-section" id="modalHighlightsSection">
-          <h4 class="modal-section-title mono" data-i18n="modal.highlights">// ÖNE ÇIKANLAR</h4>
-          <ul class="modal-highlights" id="modalHighlights"></ul>
+      <div class="gallery">
+        <div class="gallery-stage">
+          <img id="galleryImg" alt="" />
+          <button class="gallery-nav prev" id="galleryPrev" type="button" aria-label="Önceki">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="gallery-nav next" id="galleryNext" type="button" aria-label="Sonraki">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <span class="gallery-count" id="galleryCount"></span>
         </div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
 
-        <div class="modal-section">
-          <h4 class="modal-section-title mono" data-i18n="modal.tech">// ETİKETLER &amp; DETAYLAR</h4>
-          <div class="tech-tags" id="modalTech"></div>
+      <div class="sheet-body">
+        <div class="sheet-main">
+          <h2 class="sheet-title" id="sheetTitle" lang="en"></h2>
+          <p class="sheet-status" id="sheetStatus"></p>
+          <h3 class="sheet-h" data-i18n="aboutGame">Oyun hakkında</h3>
+          <div class="sheet-desc" id="sheetDesc"></div>
+          <div id="sheetHighlightsWrap">
+            <h3 class="sheet-h" data-i18n="highlights">Öne çıkanlar</h3>
+            <ul class="sheet-list" id="sheetHighlights"></ul>
+          </div>
         </div>
-
-        <div class="modal-actions" id="modalActions"></div>
+        <aside class="sheet-side">
+          <dl class="specs" id="sheetSpecs"></dl>
+          <div class="sheet-actions" id="sheetActions"></div>
+        </aside>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <script src="data.js"></script>
   <script src="script.js"></script>
